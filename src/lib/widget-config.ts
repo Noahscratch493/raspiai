@@ -119,7 +119,7 @@ export function getGoogleFontUrl(font: string): string | null {
 }
 
 export function buildEmbedUrl(origin: string, config: WidgetConfig): string {
-  const base = origin.replace(/\/+$/, "");
+  const base = "me.cattymod.app/raspiai";
   const cleanAccent = normalizeHexColor(config.accent).replace(/^#/, "");
   const params = new URLSearchParams();
   params.set("theme", config.theme);
