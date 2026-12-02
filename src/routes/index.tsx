@@ -1,7 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Code2, EyeOff, Heart, Palette, Sparkles, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  Code2,
+  EyeOff,
+  Github,
+  Heart,
+  Palette,
+  Sparkles,
+  Star,
+  Zap,
+} from "lucide-react";
 import { ChatWidget } from "@/components/ChatWidget";
 import { EmbedCustomizer } from "@/components/EmbedCustomizer";
+import { OpenSourceSection } from "@/components/OpenSourceSection";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { GITHUB_LINK_PROPS, GITHUB_STARGAZERS_URL } from "@/lib/github";
 import { DEFAULT_WIDGET_CONFIG } from "@/lib/widget-config";
 
 export const Route = createFileRoute("/")({
@@ -11,13 +25,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Embed a beautiful, customizable AI chat widget into your app with just one line of code. No API keys, no costs, no watermarks.",
+          "Embed a beautiful, customizable AI chat widget into your app with just one line of code. No API keys, no costs, no watermarks. Open source under the MIT license.",
       },
       { property: "og:title", content: "RaspiAI — Your Friendly AI API" },
       {
         property: "og:description",
         content:
-          "Embed a beautiful, customizable AI chat widget into your app with just one line of code. No API keys, no costs, no watermarks.",
+          "Embed a beautiful, customizable AI chat widget into your app with just one line of code. Open source on GitHub under the MIT license.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -52,29 +66,17 @@ const FEATURES = [
     title: "Easy Embed",
     description: "One line of code to add AI chat to any website",
   },
+  {
+    icon: Github,
+    title: "Open Source",
+    description: "MIT licensed and fully public — read the code, fork it, or send a pull request",
+  },
 ] as const;
 
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <a href="#" className="flex items-center gap-2.5 text-base font-bold text-foreground">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            RaspiAI
-          </a>
-          <nav className="flex items-center gap-6 text-sm text-muted-foreground">
-            <a href="#features" className="transition-colors hover:text-foreground">
-              Features
-            </a>
-            <a href="#embed" className="transition-colors hover:text-foreground">
-              Embed
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="raspi-hero-backdrop py-16 lg:py-24">
@@ -82,7 +84,7 @@ function Index() {
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-accent/60 px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
                 <span className="h-2 w-2 rounded-full bg-primary" />
-                Free • No Watermarks
+                Free • Open Source • No Watermarks
               </div>
 
               <h1 className="mt-6 text-5xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-6xl">
@@ -95,13 +97,21 @@ function Index() {
                 code. No API keys, no costs, no watermarks.
               </p>
 
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#embed"
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-opacity hover:opacity-90"
                 >
                   Get Started
                   <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={GITHUB_STARGAZERS_URL}
+                  {...GITHUB_LINK_PROPS}
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/70 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-accent"
+                >
+                  <Star className="h-4 w-4 text-primary" />
+                  Star on GitHub
                 </a>
               </div>
             </div>
@@ -146,7 +156,11 @@ function Index() {
         </section>
 
         <EmbedCustomizer />
+
+        <OpenSourceSection />
       </main>
+
+      <SiteFooter />
     </div>
   );
 }
