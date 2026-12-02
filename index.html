@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RaspiAI</title>
-<link rel="icon" href="https://me.cattymod.app/raspiai.png">  
+    <link rel="icon" href="https://me.cattymod.app/raspiai.png">
+
     <style>
         html, body {
             height: 100%;
             margin: 0;
             overflow: hidden;
 
-            /* 👇 background image */
             background-image: url("https://trampoline.turbowarp.org/avatars/20269294");
-            background-size: cover;        /* fills screen */
-            background-position: center;   /* centered */
-            background-repeat: no-repeat;  /* no tiling */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         iframe {
@@ -26,15 +26,19 @@
     </style>
 </head>
 <body>
-    <iframe src="https://raspiai.lovable.app"></iframe>
+    <iframe
+        src="https://raspiai.lovable.app"
+        allow="clipboard-read; clipboard-write">
+    </iframe>
 </body>
-<script>window.addEventListener("message", (event) => {
-  // Optionally check event.origin for security
-  if (event.origin !== "https://raspiai.lovable.app") return;
 
-  // Only act if the message is a redirect command
-  if (event.data?.action === "redirect" && event.data?.url) {
-    window.location.href = event.data.url;
-  }
-});</script>
+<script>
+window.addEventListener("message", (event) => {
+    if (event.origin !== "https://raspiai.lovable.app") return;
+
+    if (event.data?.action === "redirect" && event.data?.url) {
+        window.location.href = event.data.url;
+    }
+});
+</script>
 </html>
