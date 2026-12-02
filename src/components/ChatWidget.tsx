@@ -330,7 +330,7 @@ export function ChatWidget({ config, fullHeight = false, className }: ChatWidget
           <p className="mt-2.5 text-center text-[11px] text-[var(--w-muted)]">
             Powered by{" "}
             <a
-              href="/"
+              href="https://noahscratch493.github.io/raspiai"
               target="_blank"
               rel="noreferrer"
               className="underline-offset-2 hover:underline"
