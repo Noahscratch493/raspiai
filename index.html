@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaspiAI</title>
+<link rel="icon" href="https://me.cattymod.app/raspiai.png">  
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+
+            /* 👇 background image */
+            background-image: url("https://trampoline.turbowarp.org/avatars/20269294");
+            background-size: cover;        /* fills screen */
+            background-position: center;   /* centered */
+            background-repeat: no-repeat;  /* no tiling */
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <iframe src="https://catty-mod-hub.lovable.app"></iframe>
+</body>
+<script>window.addEventListener("message", (event) => {
+  // Optionally check event.origin for security
+  if (event.origin !== "https://catty-mod-hub.lovable.app") return;
+
+  // Only act if the message is a redirect command
+  if (event.data?.action === "redirect" && event.data?.url) {
+    window.location.href = event.data.url;
+  }
+});</script>
+</html>
