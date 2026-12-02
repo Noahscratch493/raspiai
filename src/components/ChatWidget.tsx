@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { Send, Square } from "lucide-react";
+import { RotateCcw, Send, Square } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   getAvatarIcon,
   getGoogleFontUrl,
@@ -18,6 +20,25 @@ interface ChatWidgetProps {
   config: WidgetConfig;
   fullHeight?: boolean;
   className?: string;
+}
+
+function MarkdownMessage({ content }: { content: string }) {
+  return (
+    <div className="chat-markdown">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          a: ({ href, children }) => (
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              {children}
+            </a>
+          ),
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
+  );
 }
 
 export function ChatWidget({ config, fullHeight = false, className }: ChatWidgetProps) {
@@ -53,6 +74,15 @@ export function ChatWidget({ config, fullHeight = false, className }: ChatWidget
   const stopStreaming = () => {
     abortRef.current?.abort();
     abortRef.current = null;
+    setIsStreaming(false);
+  };
+
+  const resetChat = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setMessages([]);
+    setInput("");
+    setError(null);
     setIsStreaming(false);
   };
 
@@ -146,6 +176,7 @@ export function ChatWidget({ config, fullHeight = false, className }: ChatWidget
 
   const themeVars = {
     fontFamily: `"${config.font}", "Inter", system-ui, sans-serif`,
+    "--w-accent": accent,
     "--w-bg": isLight ? "var(--widget-light-bg)" : "var(--widget-dark-bg)",
     "--w-header": isLight ? "var(--widget-light-header)" : "var(--widget-dark-header)",
     "--w-surface": isLight ? "var(--widget-light-surface)" : "var(--widget-dark-surface)",
@@ -172,7 +203,7 @@ export function ChatWidget({ config, fullHeight = false, className }: ChatWidget
         >
           <AvatarIcon className="h-5 w-5" />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-semibold leading-tight">
             {config.name || "RaspiAI"}
           </div>
@@ -180,6 +211,17 @@ export function ChatWidget({ config, fullHeight = false, className }: ChatWidget
             {config.description || "Your Friendly AI"}
           </div>
         </div>
+        {messages.length > 0 && (
+          <button
+            type="button"
+            onClick={resetChat}
+            aria-label="Reset chat"
+            title="Reset chat"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--w-border)] bg-[var(--w-bg)] text-[var(--w-muted)] transition-colors hover:bg-[var(--w-surface)] hover:text-[var(--w-fg)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-5">
@@ -218,14 +260,20 @@ export function ChatWidget({ config, fullHeight = false, className }: ChatWidget
                 )}
                 <div
                   className={cn(
-                    "max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
+                    "max-w-[80%] break-words rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
                     msg.role === "user"
-                      ? "rounded-br-sm text-primary-foreground"
+                      ? "whitespace-pre-wrap rounded-br-sm text-primary-foreground"
                       : "rounded-bl-sm bg-[var(--w-surface)] text-[var(--w-fg)]",
                   )}
                   style={msg.role === "user" ? { backgroundColor: accent } : undefined}
                 >
-                  {msg.content || (
+                  {msg.content ? (
+                    msg.role === "assistant" ? (
+                      <MarkdownMessage content={msg.content} />
+                    ) : (
+                      msg.content
+                    )
+                  ) : (
                     <span className="inline-flex items-center gap-1 py-1 opacity-70">
                       <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.2s]" />
                       <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.1s]" />

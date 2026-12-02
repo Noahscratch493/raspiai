@@ -197,3 +197,141 @@
   background-clip: text;
   color: transparent;
 }
+
+.chat-markdown {
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.chat-markdown > :first-child {
+  margin-top: 0;
+}
+
+.chat-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.chat-markdown p,
+.chat-markdown ul,
+.chat-markdown ol,
+.chat-markdown blockquote,
+.chat-markdown pre,
+.chat-markdown table,
+.chat-markdown hr {
+  margin: 0.65rem 0;
+}
+
+.chat-markdown h1,
+.chat-markdown h2,
+.chat-markdown h3,
+.chat-markdown h4,
+.chat-markdown h5,
+.chat-markdown h6 {
+  margin: 0.9rem 0 0.4rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.chat-markdown h1,
+.chat-markdown h2 {
+  font-size: 1.05rem;
+}
+
+.chat-markdown h3,
+.chat-markdown h4,
+.chat-markdown h5,
+.chat-markdown h6 {
+  font-size: 0.95rem;
+}
+
+.chat-markdown ul,
+.chat-markdown ol {
+  padding-left: 1.35rem;
+}
+
+.chat-markdown ul {
+  list-style: disc;
+}
+
+.chat-markdown ol {
+  list-style: decimal;
+}
+
+.chat-markdown li + li {
+  margin-top: 0.25rem;
+}
+
+.chat-markdown a {
+  color: var(--w-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chat-markdown strong {
+  font-weight: 650;
+}
+
+.chat-markdown code {
+  border: 1px solid var(--w-border);
+  border-radius: 0.3rem;
+  background: var(--w-bg);
+  padding: 0.1rem 0.3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.chat-markdown pre {
+  overflow-x: auto;
+  border: 1px solid var(--w-border);
+  border-radius: 0.75rem;
+  background: var(--w-bg);
+  padding: 0.75rem;
+}
+
+.chat-markdown pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  white-space: pre;
+}
+
+.chat-markdown blockquote {
+  border-left: 2px solid var(--w-accent);
+  padding-left: 0.75rem;
+  color: var(--w-muted);
+}
+
+.chat-markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+
+.chat-markdown th,
+.chat-markdown td {
+  border: 1px solid var(--w-border);
+  padding: 0.35rem 0.55rem;
+  text-align: left;
+}
+
+.chat-markdown th {
+  background: var(--w-bg);
+  font-weight: 650;
+}
+
+.chat-markdown hr {
+  border: 0;
+  border-top: 1px solid var(--w-border);
+}
+
+.chat-markdown img {
+  max-width: 100%;
+  border-radius: 0.5rem;
+}
+
+.chat-markdown input[type="checkbox"] {
+  margin-right: 0.4rem;
+  accent-color: var(--w-accent);
+}
