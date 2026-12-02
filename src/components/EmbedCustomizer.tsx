@@ -254,29 +254,38 @@ export function EmbedCustomizer() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between pt-1">
-                  <span className="flex items-center gap-2 text-sm font-medium text-foreground">
-                    <Sparkles className="h-4 w-4 text-muted-foreground" />
-                    Show &ldquo;Powered By&rdquo;
-                  </span>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={config.showPoweredBy}
-                    aria-label='Show "Powered By"'
-                    onClick={() => update("showPoweredBy", !config.showPoweredBy)}
-                    className={cn(
-                      "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-border transition-colors",
-                      config.showPoweredBy ? "bg-primary" : "bg-secondary",
-                    )}
-                  >
-                    <span
+                {/* Powered By toggle and credit message */}
+                <div className="pt-1">
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-2 text-sm font-medium text-foreground">
+                      <Sparkles className="h-4 w-4 text-muted-foreground" />
+                      Show &ldquo;Powered By&rdquo;
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={config.showPoweredBy}
+                      aria-label='Show "Powered By"'
+                      onClick={() => update("showPoweredBy", !config.showPoweredBy)}
                       className={cn(
-                        "pointer-events-none block h-4 w-4 rounded-full bg-primary-foreground shadow-sm transition-transform",
-                        config.showPoweredBy ? "translate-x-5" : "translate-x-1",
+                        "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-border transition-colors",
+                        config.showPoweredBy ? "bg-primary" : "bg-secondary",
                       )}
-                    />
-                  </button>
+                    >
+                      <span
+                        className={cn(
+                          "pointer-events-none block h-4 w-4 rounded-full bg-primary-foreground shadow-sm transition-transform",
+                          config.showPoweredBy ? "translate-x-5" : "translate-x-1",
+                        )}
+                      />
+                    </button>
+                  </div>
+
+                  {!config.showPoweredBy && (
+                    <p className="mt-3 rounded-lg bg-secondary/50 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
+                      Noahscratch493 made this platform for free, so it'd be nice if you at least credited him. 🥹
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
