@@ -283,7 +283,7 @@ export function EmbedCustomizer() {
 
                   {!config.showPoweredBy && (
                     <p className="mt-3 rounded-lg bg-secondary/50 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
-                      Noahscratch493 made this platform for free, so it'd be nice if you at least credited him. 🥹
+                      Hey! 🥹 Noahscratch493 made RaspiAI for free, and put time and effort into making it available to everyone. You can remove the Powered By label, but please consider giving credit somewhere. It would mean a lot! 💙
                     </p>
                   )}
                 </div>
