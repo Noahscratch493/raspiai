@@ -1,18 +1,8 @@
-# Raspiai
-
-Create https://raspiai-app.base44.app/ but in lovable
+# RaspiAI
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://raspiai.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c3051b68-1222-4911-b249-5e66841ed3e0).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+**Live app**: https://me.cattymod.app/raspiai/
 
 ## Development
 
