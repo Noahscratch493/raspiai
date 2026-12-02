@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaspiAI Chat</title>
+    <link rel="icon" href="https://me.cattymod.app/raspiai.png">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+
+            /* Background image */
+            background-image: url("https://trampoline.turbowarp.org/avatars/20269294");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <iframe id="raspiai-frame"></iframe>
+
+    <script>
+        // Pass ALL URL parameters to RaspiAI Chat
+        const iframe = document.getElementById("raspiai-frame");
+
+        const params = window.location.search;
+        iframe.src = "https://raspiai.lovable.app/Chat" + params;
+
+        // Handle redirect messages from RaspiAI
+        window.addEventListener("message", (event) => {
+            // Security check
+            if (event.origin !== "https://raspiai.lovable.app") return;
+
+            // Only act if the message is a redirect command
+            if (event.data?.action === "redirect" && event.data?.url) {
+                const redirectURL = new URL(event.data.url);
+
+                // Only allow redirects to HTTPS URLs
+                if (redirectURL.protocol === "https:") {
+                    window.location.href = redirectURL.href;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
